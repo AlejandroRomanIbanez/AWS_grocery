@@ -1,0 +1,16 @@
+name: CI
+on:
+  pull_request:
+    branches: [version2]
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+      - run: pip install -r backend/requirements.txt flake8 pytest
+      - run: flake8 backend --select=E9,F63,F7,F82 --show-source
+      - run: pytest backend/tests
+      - run: docker build -t grocerymate-backend backend
